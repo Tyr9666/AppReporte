@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">AppReporte</string>
+    <string name="api_key" translatable="false">TU_API_KEY_AQUI</string>
 </resources>
