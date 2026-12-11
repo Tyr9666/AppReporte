@@ -1,6 +1,79 @@
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.Optional
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.TaskAction
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
+}
+
+/**
+ * Lee la clave real desde el archivo local api_key.xml (que no se versiona) y
+ * genera un recurso api_key solo para la variante debug. En el repositorio,
+ * strings.xml conserva el marcador TU_API_KEY_AQUI.
+ */
+abstract class GenerateLocalApiKeyTask : DefaultTask() {
+
+    @get:InputFile
+    @get:Optional
+    abstract val apiKeyFile: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val input = apiKeyFile.orNull?.asFile
+        if (input == null || !input.exists()) {
+            logger.lifecycle("No existe api_key.xml local; se usará el marcador de strings.xml.")
+            return
+        }
+
+        val xml = input.readText()
+        val match = Regex(
+            """<string\b[^>]*\bname\s*=\s*"([^"]+)"[^>]*>([^<]*)</string>""",
+            RegexOption.IGNORE_CASE
+        ).find(xml)
+        val key = match
+            ?.let { m -> m.groupValues[2].trim().ifEmpty { m.groupValues[1].trim() } }
+            ?.takeIf { it.isNotEmpty() && it != "TU_API_KEY_AQUI" }
+
+        if (key == null) {
+            logger.lifecycle("api_key.xml no contiene una clave utilizable; se usará el marcador de strings.xml.")
+            return
+        }
+
+        val outFile = outputDir.get().asFile.resolve("values/api_key.xml")
+        outFile.parentFile.mkdirs()
+        outFile.writeText(
+            """
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+                <string name="api_key" translatable="false">$key</string>
+            </resources>
+            """.trimIndent()
+        )
+        logger.lifecycle("Recurso api_key generado para debug desde api_key.xml local.")
+    }
+}
+
+val localApiKeyFile = layout.projectDirectory.file("src/main/res/values/api_key.xml")
+val generatedLocalApiKeyDir = layout.buildDirectory.dir("generated/res/localApiKey/debug")
+
+val generateLocalApiKey = tasks.register<GenerateLocalApiKeyTask>("generateLocalApiKey") {
+    description = "Genera el recurso api_key de debug a partir del api_key.xml local."
+    apiKeyFile.set(localApiKeyFile)
+    outputDir.set(generatedLocalApiKeyDir)
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(generateLocalApiKey) { it.outputDir }
+    }
 }
 
 android {
