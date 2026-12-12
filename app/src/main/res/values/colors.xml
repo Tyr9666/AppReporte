@@ -1,5 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="bg_white">#FFFFFFFF</color>
+    <color name="surface_soft">#FFF8F6F4</color>
+    <color name="outline_soft">#FFE4DFE1</color>
+    <color name="negro_accesible">#FF000000</color>
+
+    <!-- Colores principales Celaya -->
+    <color name="celaya_guinda">#FF8C1438</color>
+    <color name="celaya_guinda_oscuro">#FF6B122C</color>
+    <color name="celaya_carmesi">#FFC21849</color>
+    <color name="gris_pizarra">#FF474853</color>
+    <color name="gris_pizarra_suave">#CC474853</color>
+    <color name="dorado_arena">#FFDFCFA6</color>
+    <color name="dorado_arena_suave">#40DFCFA6</color>
+    <color name="dorado_institucional">#FFB3934B</color>
+
+    <!-- Colores de estatus -->
+    <color name="status_azul">#FF0072B2</color>
+    <color name="status_azul_bg">#240072B2</color>
+    <color name="status_naranja">#FFE69F00</color>
+    <color name="status_naranja_bg">#2EE69F00</color>
+    <color name="status_verde_azulado">#FF009E73</color>
+    <color name="status_verde_azulado_bg">#24009E73</color>
+    <color name="status_bermellon">#FFD55E00</color>
+    <color name="status_bermellon_bg">#24D55E00</color>
+    <color name="status_purpura_rojizo">#FFCC79A7</color>
+    <color name="status_purpura_rojizo_bg">#2ECC79A7</color>
+
+    <!-- Colores JUMAPA -->
+    <color name="jumapa_azul">#FF0072B2</color>
+    <color name="jumapa_celeste">#FF29B6F6</color>
+    <color name="jumapa_agua_claro">#FFE3F2FD</color>
+    <color name="jumapa_borde">#590072B2</color>
 </resources>

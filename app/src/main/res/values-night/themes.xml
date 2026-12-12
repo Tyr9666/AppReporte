@@ -1,7 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.AppReporte" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <!-- Tema claro principal -->
+    <style name="Base.Theme.AppReporte" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/celaya_guinda</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/dorado_arena_suave</item>
+        <item name="colorOnPrimaryContainer">@color/celaya_guinda_oscuro</item>
+        <item name="colorSecondary">@color/celaya_carmesi</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/bg_white</item>
+        <item name="colorOnSurface">@color/negro_accesible</item>
+        <item name="android:colorBackground">@color/bg_white</item>
+        <item name="colorError">@color/status_bermellon</item>
+        <item name="android:statusBarColor">@color/celaya_guinda_oscuro</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
     </style>
 </resources>
