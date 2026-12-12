@@ -1,0 +1,362 @@
+{
+ "57": {
+  "claveArea": 106,
+  "servicio": "INSPECCION",
+  "tiempo": null
+ },
+ "58": {
+  "claveArea": 106,
+  "servicio": "RECOLECCION DOMICILIARIA",
+  "tiempo": null
+ },
+ "59": {
+  "claveArea": 106,
+  "servicio": "SERVICIO DE RECOLECCION ESPECIAL (COMERCIOS E INDUSTRIAS)",
+  "tiempo": null
+ },
+ "60": {
+  "claveArea": 106,
+  "servicio": "SERVICIO DE RECOLECCION ESPECIAL (ARTICULOS VARIOS)",
+  "tiempo": null
+ },
+ "61": {
+  "claveArea": 106,
+  "servicio": "SERVICIO DE BARRIDO MANUAL",
+  "tiempo": null
+ },
+ "62": {
+  "claveArea": 106,
+  "servicio": "OTROS(Aseo Publico)",
+  "tiempo": null
+ },
+ "155": {
+  "claveArea": 106,
+  "servicio": "REPORTAR NO PASO LA RUTA DE RECOLECCIÓN",
+  "tiempo": null
+ },
+ "156": {
+  "claveArea": 106,
+  "servicio": "REPORTAR AL PERSONAL DE ASEO PUBLICO",
+  "tiempo": null
+ },
+ "1": {
+  "claveArea": 109,
+  "servicio": "Apoyo bajadas de energía eléctrica",
+  "tiempo": null
+ },
+ "2": {
+  "claveArea": 109,
+  "servicio": "Cambio de base de medición",
+  "tiempo": null
+ },
+ "3": {
+  "claveArea": 109,
+  "servicio": "Circuito Apagado",
+  "tiempo": null
+ },
+ "4": {
+  "claveArea": 109,
+  "servicio": "Colocación de adornos",
+  "tiempo": null
+ },
+ "5": {
+  "claveArea": 109,
+  "servicio": "Colocación de ancla",
+  "tiempo": null
+ },
+ "6": {
+  "claveArea": 109,
+  "servicio": "Colocación de cristal",
+  "tiempo": null
+ },
+ "7": {
+  "claveArea": 109,
+  "servicio": "Colocación de línea subterranea",
+  "tiempo": null
+ },
+ "8": {
+  "claveArea": 109,
+  "servicio": "Colocación de nueva lámpara",
+  "tiempo": null
+ },
+ "9": {
+  "claveArea": 109,
+  "servicio": "Colocación de reflector",
+  "tiempo": null
+ },
+ "10": {
+  "claveArea": 109,
+  "servicio": "Colocación de registros",
+  "tiempo": null
+ },
+ "11": {
+  "claveArea": 109,
+  "servicio": "Enderezar ancla",
+  "tiempo": null
+ },
+ "12": {
+  "claveArea": 109,
+  "servicio": "Revisión de Alumbrado",
+  "tiempo": null
+ },
+ "13": {
+  "claveArea": 109,
+  "servicio": "Instalación de fotocontactor",
+  "tiempo": null
+ },
+ "14": {
+  "claveArea": 109,
+  "servicio": "Instalación de poste",
+  "tiempo": null
+ },
+ "15": {
+  "claveArea": 109,
+  "servicio": "Lampara apagada",
+  "tiempo": null
+ },
+ "16": {
+  "claveArea": 109,
+  "servicio": "Remplazo de lampara",
+  "tiempo": null
+ },
+ "17": {
+  "claveArea": 109,
+  "servicio": "Lampara encendida",
+  "tiempo": null
+ },
+ "18": {
+  "claveArea": 109,
+  "servicio": "Lampara prende y apaga",
+  "tiempo": null
+ },
+ "19": {
+  "claveArea": 109,
+  "servicio": "Lampara y poste",
+  "tiempo": null
+ },
+ "20": {
+  "claveArea": 109,
+  "servicio": "Limpieza de lampara",
+  "tiempo": null
+ },
+ "21": {
+  "claveArea": 109,
+  "servicio": "Poste dañado",
+  "tiempo": null
+ },
+ "22": {
+  "claveArea": 109,
+  "servicio": "Reconexión en línea",
+  "tiempo": null
+ },
+ "23": {
+  "claveArea": 109,
+  "servicio": "Retirar lampara",
+  "tiempo": null
+ },
+ "24": {
+  "claveArea": 109,
+  "servicio": "Retirar línea",
+  "tiempo": null
+ },
+ "25": {
+  "claveArea": 109,
+  "servicio": "Retirar poste",
+  "tiempo": null
+ },
+ "26": {
+  "claveArea": 109,
+  "servicio": "Revisión de lampara no conformidad",
+  "tiempo": null
+ },
+ "27": {
+  "claveArea": 109,
+  "servicio": "Lampara por caer",
+  "tiempo": null
+ },
+ "28": {
+  "claveArea": 109,
+  "servicio": "Lampara abierta",
+  "tiempo": null
+ },
+ "29": {
+  "claveArea": 109,
+  "servicio": "Retirar adorno",
+  "tiempo": null
+ },
+ "30": {
+  "claveArea": 109,
+  "servicio": "Tender línea",
+  "tiempo": null
+ },
+ "31": {
+  "claveArea": 109,
+  "servicio": "Linea de alumbrado colgada",
+  "tiempo": null
+ },
+ "32": {
+  "claveArea": 109,
+  "servicio": "Revisión de circuito",
+  "tiempo": null
+ },
+ "33": {
+  "claveArea": 109,
+  "servicio": "Reubicación de lampara",
+  "tiempo": null
+ },
+ "34": {
+  "claveArea": 109,
+  "servicio": "Otro",
+  "tiempo": null
+ },
+ "35": {
+  "claveArea": 109,
+  "servicio": "Apoyo técnico en interdependencias",
+  "tiempo": null
+ },
+ "36": {
+  "claveArea": 109,
+  "servicio": "Circuito encendido",
+  "tiempo": null
+ },
+ "153": {
+  "claveArea": 109,
+  "servicio": "LUMINARIAS SIN FUNCIONAMIENTO EN CUALQUIER VIALIDAD",
+  "tiempo": null
+ },
+ "154": {
+  "claveArea": 109,
+  "servicio": "REPORTAR AL PERSONAL DE ALUMBRADO",
+  "tiempo": null
+ },
+ "37": {
+  "claveArea": 105,
+  "servicio": "RECOLECCION PODA DE RAMAS Y PASTO A PARTICULARES",
+  "tiempo": null
+ },
+ "38": {
+  "claveArea": 105,
+  "servicio": "LIMPIEZA DE AREA VERDE COMUN SOLO DESHIERBE",
+  "tiempo": null
+ },
+ "39": {
+  "claveArea": 105,
+  "servicio": "COTIZACION DE PODA Y/O TALA DE ARBOLES EN PREDIOS PARTICULARES",
+  "tiempo": null
+ },
+ "40": {
+  "claveArea": 105,
+  "servicio": "COTIZACION DE LIMPIEZA DE LOTES BALDIOS (PREDIO PARTICULAR)",
+  "tiempo": null
+ },
+ "41": {
+  "claveArea": 105,
+  "servicio": "LIMPIEZA Y MANTENIMIENTO DE CAMELLONES.",
+  "tiempo": null
+ },
+ "42": {
+  "claveArea": 105,
+  "servicio": "ARBOLES EN PELIGRO DE CAERSE",
+  "tiempo": null
+ },
+ "43": {
+  "claveArea": 105,
+  "servicio": "PODA DE ARBOLES TAPANDO VISIBILIDAD",
+  "tiempo": null
+ },
+ "44": {
+  "claveArea": 105,
+  "servicio": "APOYO A SINIESTROS Y EVENTUALIDADES",
+  "tiempo": null
+ },
+ "45": {
+  "claveArea": 105,
+  "servicio": "MANTENIMIENTO DE AREA VERDE COMUN",
+  "tiempo": null
+ },
+ "46": {
+  "claveArea": 105,
+  "servicio": "RECOLECCION DE PODA EN AREAS VERDES COMUNES",
+  "tiempo": null
+ },
+ "47": {
+  "claveArea": 105,
+  "servicio": "PODA O TALA EN AREAS COMUNES VERDES",
+  "tiempo": null
+ },
+ "48": {
+  "claveArea": 105,
+  "servicio": "LIMPIEZA DE GRAFFITIS EN PUENTES",
+  "tiempo": null
+ },
+ "49": {
+  "claveArea": 105,
+  "servicio": "APOYO EN AREAS VERDES COMUNIDADES",
+  "tiempo": null
+ },
+ "50": {
+  "claveArea": 105,
+  "servicio": "ARBOLES CAIDOS",
+  "tiempo": null
+ },
+ "51": {
+  "claveArea": 105,
+  "servicio": "Otro (En parques y Jardines)",
+  "tiempo": null
+ },
+ "52": {
+  "claveArea": 105,
+  "servicio": "MANTENIMIENTO DE JUEGOS",
+  "tiempo": null
+ },
+ "53": {
+  "claveArea": 105,
+  "servicio": "FABRICACION DE JUEGOS",
+  "tiempo": null
+ },
+ "54": {
+  "claveArea": 105,
+  "servicio": "OTROS",
+  "tiempo": null
+ },
+ "55": {
+  "claveArea": 105,
+  "servicio": "CONSTRUCCION TROTA PISTA",
+  "tiempo": null
+ },
+ "56": {
+  "claveArea": 105,
+  "servicio": "MANTENIMENTO DE AREAS VERDES COMUNES",
+  "tiempo": null
+ },
+ "149": {
+  "claveArea": 105,
+  "servicio": "RETIRO DE ENJAMBRES DE ABEJAS",
+  "tiempo": null
+ },
+ "150": {
+  "claveArea": 105,
+  "servicio": "RETIRO DE ENJAMBRES DE ABEJAS",
+  "tiempo": null
+ },
+ "151": {
+  "claveArea": 105,
+  "servicio": "RETIRO DE ENJAMBRES DE ABEJAS",
+  "tiempo": null
+ },
+ "157": {
+  "claveArea": 105,
+  "servicio": "REHABILITACIÓN DE ÁREA VERDE",
+  "tiempo": null
+ },
+ "158": {
+  "claveArea": 105,
+  "servicio": "REHABILITACIÓN DE JUEGOS",
+  "tiempo": null
+ },
+ "152": {
+  "claveArea": 105,
+  "servicio": "RETIRO DE ENJAMBRES DE ABEJAS",
+  "tiempo": null
+ }
+}
