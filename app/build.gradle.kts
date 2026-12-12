@@ -1,9 +1,11 @@
 import org.gradle.api.DefaultTask
+import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
-import org.gradle.api.file.RegularFileProperty
-import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 
 plugins {
@@ -18,17 +20,20 @@ plugins {
  */
 abstract class GenerateLocalApiKeyTask : DefaultTask() {
 
-    @get:InputFile
+    @get:InputFiles
     @get:Optional
-    abstract val apiKeyFile: RegularFileProperty
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val apiKeyFiles: ConfigurableFileCollection
 
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
     @TaskAction
     fun generate() {
-        val input = apiKeyFile.orNull?.asFile
-        if (input == null || !input.exists()) {
+        val outFile = outputDir.get().asFile.resolve("values/api_key.xml")
+        val input = apiKeyFiles.files.firstOrNull { it.exists() }
+        if (input == null) {
+            if (outFile.exists()) outFile.delete()
             logger.lifecycle("No existe api_key.xml local; se usará el marcador de strings.xml.")
             return
         }
@@ -43,11 +48,11 @@ abstract class GenerateLocalApiKeyTask : DefaultTask() {
             ?.takeIf { it.isNotEmpty() && it != "TU_API_KEY_AQUI" }
 
         if (key == null) {
+            if (outFile.exists()) outFile.delete()
             logger.lifecycle("api_key.xml no contiene una clave utilizable; se usará el marcador de strings.xml.")
             return
         }
 
-        val outFile = outputDir.get().asFile.resolve("values/api_key.xml")
         outFile.parentFile.mkdirs()
         outFile.writeText(
             """
@@ -61,12 +66,14 @@ abstract class GenerateLocalApiKeyTask : DefaultTask() {
     }
 }
 
-val localApiKeyFile = layout.projectDirectory.file("src/main/res/values/api_key.xml")
+val localApiKeyTree = fileTree(layout.projectDirectory.dir("src/main/res/values")) {
+    include("api_key.xml")
+}
 val generatedLocalApiKeyDir = layout.buildDirectory.dir("generated/res/localApiKey/debug")
 
 val generateLocalApiKey = tasks.register<GenerateLocalApiKeyTask>("generateLocalApiKey") {
     description = "Genera el recurso api_key de debug a partir del api_key.xml local."
-    apiKeyFile.set(localApiKeyFile)
+    apiKeyFiles.from(localApiKeyTree)
     outputDir.set(generatedLocalApiKeyDir)
 }
 
@@ -108,6 +115,9 @@ android {
 
 dependencies {
     implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.fragment.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
