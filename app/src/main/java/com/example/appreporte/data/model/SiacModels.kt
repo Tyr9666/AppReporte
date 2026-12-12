@@ -64,6 +64,7 @@ enum class EstadoReporteSiac(val codigo: Int, val etiqueta: String) {
     EN_PROCESO(2, "EN PROCESO"),
     TERMINADO(3, "TERMINADO"),
     NO_PROCEDE(4, "NO PROCEDE"),
+    PENDIENTE_ENRUTAR(5, "Recibido, pendiente de enrutar"),
     DESCONOCIDO(-1, "DESCONOCIDO");
 
     companion object {
@@ -73,6 +74,7 @@ enum class EstadoReporteSiac(val codigo: Int, val etiqueta: String) {
                 "EN PROCESO", "EN_PROCESO" -> EN_PROCESO
                 "TERMINADO", "RESUELTO" -> TERMINADO
                 "NO PROCEDE", "NO_PROCEDE" -> NO_PROCEDE
+                "RECIBIDO, PENDIENTE DE ENRUTAR" -> PENDIENTE_ENRUTAR
                 else -> DESCONOCIDO
             }
         }

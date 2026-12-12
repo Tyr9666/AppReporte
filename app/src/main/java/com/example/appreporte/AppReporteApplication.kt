@@ -4,6 +4,7 @@ import android.app.Application
 import android.net.ConnectivityManager
 import android.net.Network
 import com.example.appreporte.data.model.ResultadoSiac
+import com.example.appreporte.data.remote.ClasificadorApi
 import com.example.appreporte.data.repository.SiacRepositoryProvider
 import com.example.appreporte.util.NotificacionesReporte
 import kotlinx.coroutines.CoroutineScope
@@ -22,6 +23,7 @@ class AppReporteApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         NotificacionesReporte.crearCanal(this)
+        scope.launch { ClasificadorApi.despertar() }
         registrarMonitorRed()
     }
 

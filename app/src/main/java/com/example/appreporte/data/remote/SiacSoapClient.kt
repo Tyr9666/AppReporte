@@ -7,6 +7,7 @@ import com.example.appreporte.data.model.EstatusReporteSiac
 import com.example.appreporte.data.model.ReporteSiacRequest
 import com.example.appreporte.data.model.ServicioSiac
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -111,10 +112,61 @@ class SiacSoapClient(
         resultTagName: String,
         parser: (String) -> T
     ): SiacCallResult<T> = withContext(Dispatchers.IO) {
+        try {
+            executeSingleCall(endpointUrl, operacion, soapAction, envelopeXml, resultTagName, parser)
+        } catch (primerError: SiacHttpException) {
+            if (!esErrorReintentable(primerError)) {
+                throw primerError
+            }
+
+            delay(RETRY_DELAY_MILLIS)
+            var ultimoError: SiacHttpException = try {
+                return@withContext executeSingleCall(
+                    endpointUrl,
+                    operacion,
+                    soapAction,
+                    envelopeXml,
+                    resultTagName,
+                    parser
+                )
+            } catch (errorReintento: SiacHttpException) {
+                errorReintento
+            }
+
+            if (SiacSoapConfig.USAR_ENDPOINT_ALTERNO && esErrorReintentable(ultimoError)) {
+                for (alternoUrl in SiacSoapConfig.ENDPOINTS_ALTERNOS) {
+                    if (alternoUrl == endpointUrl) continue
+                    try {
+                        return@withContext executeSingleCall(
+                            alternoUrl,
+                            operacion,
+                            soapAction,
+                            envelopeXml,
+                            resultTagName,
+                            parser
+                        )
+                    } catch (errorAlterno: SiacHttpException) {
+                        ultimoError = errorAlterno
+                    }
+                }
+            }
+
+            throw ultimoError
+        }
+    }
+
+    private fun <T> executeSingleCall(
+        targetUrl: String,
+        operacion: String,
+        soapAction: String,
+        envelopeXml: String,
+        resultTagName: String,
+        parser: (String) -> T
+    ): SiacCallResult<T> {
         val mediaType = "text/xml; charset=utf-8".toMediaType()
         val requestBody = envelopeXml.toRequestBody(mediaType)
         val request = Request.Builder()
-            .url(endpointUrl)
+            .url(targetUrl)
             .post(requestBody)
             .header("Content-Type", "text/xml; charset=utf-8")
             .header("SOAPAction", "\"$soapAction\"")
@@ -122,7 +174,7 @@ class SiacSoapClient(
 
         var responseCode: Int? = null
         try {
-            httpClient.newCall(request).execute().use { response ->
+            return httpClient.newCall(request).execute().use { response ->
                 responseCode = response.code
                 val bodyText = response.body?.string().orEmpty()
 
@@ -147,8 +199,10 @@ class SiacSoapClient(
                 SiacCallResult(data = parsed, diagnostico = diag)
             }
         } catch (e: SiacHttpException) {
+            logSoapError(operacion, responseCode, e)
             throw e
         } catch (e: SiacSoapFaultException) {
+            logSoapError(operacion, responseCode, e)
             val diag = DiagnosticoSiac(
                 operacion = operacion,
                 httpCode = responseCode,
@@ -157,6 +211,7 @@ class SiacSoapClient(
             )
             throw SiacHttpException(responseCode, diag, diag.detalle, e)
         } catch (e: Exception) {
+            logSoapError(operacion, responseCode, e)
             val diag = DiagnosticoSiac(
                 operacion = operacion,
                 httpCode = responseCode,
@@ -167,11 +222,29 @@ class SiacSoapClient(
         }
     }
 
+    private fun esErrorReintentable(error: SiacHttpException): Boolean {
+        return error.httpCode in HTTP_REINTENTABLES || error.cause is IOException
+    }
+
+    private fun logSoapError(operacion: String, httpCode: Int?, error: Throwable) {
+        try {
+            android.util.Log.e(
+                "SIAC",
+                "$operacion http=$httpCode ${error.javaClass.simpleName}: ${error.message}"
+            )
+        } catch (_: RuntimeException) {
+            // Permite ejecutar pruebas unitarias JVM sin android.util.Log mockeado.
+        }
+    }
+
     companion object {
+        private const val RETRY_DELAY_MILLIS = 1_500L
+        private val HTTP_REINTENTABLES = setOf(502, 503, 504)
+
         fun defaultOkHttpClient(): OkHttpClient {
             return OkHttpClient.Builder()
                 .connectTimeout(20, TimeUnit.SECONDS)
-                .readTimeout(25, TimeUnit.SECONDS)
+                .readTimeout(60, TimeUnit.SECONDS)
                 .writeTimeout(20, TimeUnit.SECONDS)
                 .build()
         }

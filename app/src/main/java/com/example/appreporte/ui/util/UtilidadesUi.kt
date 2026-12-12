@@ -64,6 +64,12 @@ object UtilidadesUi {
                 colorFondoRes = R.color.status_purpura_rojizo_bg,
                 iconoRes = R.drawable.ic_block
             )
+            EstadoReporteSiac.PENDIENTE_ENRUTAR -> EstiloEstatus(
+                etiquetaUi = EstadoReporteSiac.PENDIENTE_ENRUTAR.etiqueta,
+                colorAcentoRes = R.color.estado_gris,
+                colorFondoRes = R.color.surface_soft,
+                iconoRes = R.drawable.ic_hourglass
+            )
             else -> EstiloEstatus(
                 etiquetaUi = "Recibido",
                 colorAcentoRes = R.color.status_azul,

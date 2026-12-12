@@ -1,6 +1,7 @@
 package com.example.appreporte.ui.flow
 
 import com.example.appreporte.data.model.AreaSiac
+import com.example.appreporte.data.model.Clasificacion
 import com.example.appreporte.data.model.ColoniaSiac
 import com.example.appreporte.data.model.ServicioSiac
 
@@ -23,7 +24,9 @@ data class ReporteBorrador(
     var nombreSolicitante: String = "",
     var domicilioSolicitante: String = "",
     var telefono: String = "",
-    var mail: String = ""
+    var mail: String = "",
+    var clasificacion: Clasificacion? = null,
+    var huella: String? = null
 ) {
 
     fun direccionCorta(): String {

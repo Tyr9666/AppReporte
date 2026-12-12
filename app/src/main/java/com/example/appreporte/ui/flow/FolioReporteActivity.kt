@@ -49,6 +49,7 @@ class FolioReporteActivity : BaseReporteActivity() {
     private var idLocal: Long = -1L
     private var folioExtra: String? = null
     private var enviadoExtra: Boolean = false
+    private var pendienteEnrutarExtra: Boolean = false
     private var reporte: ReporteLocal? = null
     private var enviando = false
     private var notificado = false
@@ -74,6 +75,7 @@ class FolioReporteActivity : BaseReporteActivity() {
         idLocal = intent.getLongExtra(EXTRA_ID_LOCAL, -1L)
         folioExtra = intent.getStringExtra(EXTRA_FOLIO)
         enviadoExtra = intent.getBooleanExtra(EXTRA_ENVIADO_EN_LINEA, false)
+        pendienteEnrutarExtra = intent.getBooleanExtra(EXTRA_PENDIENTE_ENRUTAR, false)
 
         repositorio = SiacRepositoryProvider.obtener(this)
 
@@ -121,11 +123,11 @@ class FolioReporteActivity : BaseReporteActivity() {
 
     private fun crearFallback(): ReporteLocal {
         val borrador = ReporteFlowSession.borrador
-        val pendiente = folioExtra.isNullOrBlank()
-        val estado = if (pendiente) {
-            EstadoReporteSiac.PENDIENTE_ENVIO
-        } else {
-            EstadoReporteSiac.NUEVO
+        val pendienteEnvio = !pendienteEnrutarExtra && folioExtra.isNullOrBlank()
+        val estado = when {
+            pendienteEnrutarExtra -> EstadoReporteSiac.PENDIENTE_ENRUTAR
+            pendienteEnvio -> EstadoReporteSiac.PENDIENTE_ENVIO
+            else -> EstadoReporteSiac.NUEVO
         }
         val ahora = System.currentTimeMillis()
         return ReporteLocal(
@@ -154,7 +156,7 @@ class FolioReporteActivity : BaseReporteActivity() {
             observaciones = "",
             fechaCaptura = "",
             fechaModificacion = "",
-            pendienteEnvio = pendiente,
+            pendienteEnvio = pendienteEnvio,
             ultimoHttpCode = if (enviadoExtra) 200 else null,
             ultimoDetalleDiagnostico = null,
             creadoEnMillis = ahora,
@@ -164,21 +166,34 @@ class FolioReporteActivity : BaseReporteActivity() {
 
     private fun renderReporte() {
         val actual = reporte ?: return
-        val pendiente = actual.pendienteEnvio || actual.folio.isNullOrBlank()
+        val pendienteEnrutar = actual.estado == EstadoReporteSiac.PENDIENTE_ENRUTAR || pendienteEnrutarExtra
+        val pendienteEnvio = !pendienteEnrutar && (actual.pendienteEnvio || actual.folio.isNullOrBlank())
 
-        if (actual.folio.isNullOrBlank()) {
-            txtFolioAyuda.text = "FOLIO PENDIENTE"
-            txtFolioGrande.text = "Pendiente de asignar"
-        } else {
-            txtFolioAyuda.text = "FOLIO SIAC"
-            txtFolioGrande.text = actual.folio
+        when {
+            pendienteEnrutar -> {
+                txtFolioAyuda.text = "REPORTE RECIBIDO"
+                txtFolioGrande.text = "Pendiente de enrutar"
+            }
+            actual.folio.isNullOrBlank() -> {
+                txtFolioAyuda.text = "FOLIO PENDIENTE"
+                txtFolioGrande.text = "Pendiente de asignar"
+            }
+            else -> {
+                txtFolioAyuda.text = "FOLIO SIAC"
+                txtFolioGrande.text = actual.folio
+            }
         }
 
         EstadoUi.aplicarChip(txtEstadoChip, actual.estado)
 
-        cardPendiente.visibility = if (pendiente) View.VISIBLE else View.GONE
-        btnEnviarAhora.visibility = if (pendiente) View.VISIBLE else View.GONE
-        if (pendiente) {
+        cardPendiente.visibility = if (pendienteEnrutar || pendienteEnvio) View.VISIBLE else View.GONE
+        btnEnviarAhora.visibility = if (pendienteEnvio) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.btnConsultarEstatus).visibility =
+            if (pendienteEnrutar) View.GONE else View.VISIBLE
+        if (pendienteEnrutar) {
+            txtPendienteDetalle.text =
+                "Recibimos tu reporte y lo turnaremos a la dependencia correspondiente"
+        } else if (pendienteEnvio) {
             txtPendienteDetalle.text =
                 "El reporte se guardó en este dispositivo y se enviará automáticamente al recuperar internet."
         }
@@ -220,20 +235,32 @@ class FolioReporteActivity : BaseReporteActivity() {
         val actual = reporte ?: return
         if (notificado) return
         notificado = true
-        if (!actual.folio.isNullOrBlank()) {
-            NotificacionesReporte.notificar(
-                this,
-                2001,
-                "Reporte registrado",
-                "Tu reporte se registró correctamente con folio ${actual.folio}."
-            )
-        } else {
-            NotificacionesReporte.notificar(
-                this,
-                2002,
-                "Reporte guardado",
-                "Tu reporte quedó pendiente de envío y se enviará al recuperar internet."
-            )
+        val pendienteEnrutar = actual.estado == EstadoReporteSiac.PENDIENTE_ENRUTAR || pendienteEnrutarExtra
+        when {
+            pendienteEnrutar -> {
+                NotificacionesReporte.notificar(
+                    this,
+                    2004,
+                    "Reporte recibido",
+                    "Recibimos tu reporte y lo turnaremos a la dependencia correspondiente."
+                )
+            }
+            !actual.folio.isNullOrBlank() -> {
+                NotificacionesReporte.notificar(
+                    this,
+                    2001,
+                    "Reporte registrado",
+                    "Tu reporte se registró correctamente con folio ${actual.folio}."
+                )
+            }
+            else -> {
+                NotificacionesReporte.notificar(
+                    this,
+                    2002,
+                    "Reporte guardado",
+                    "Tu reporte quedó pendiente de envío y se enviará al recuperar internet."
+                )
+            }
         }
     }
 
@@ -339,5 +366,6 @@ class FolioReporteActivity : BaseReporteActivity() {
         const val EXTRA_ID_LOCAL = "extra_id_local"
         const val EXTRA_FOLIO = "extra_folio"
         const val EXTRA_ENVIADO_EN_LINEA = "extra_enviado_en_linea"
+        const val EXTRA_PENDIENTE_ENRUTAR = "extra_pendiente_enrutar"
     }
 }

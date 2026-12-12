@@ -207,6 +207,49 @@ class MockSiacRepository(
         )
     }
 
+    override suspend fun guardarReporteSinEnvio(request: ReporteSiacRequest): ResultadoSiac<Long> {
+        delay(120)
+        val ahora = clock()
+        val idLocal = siguienteIdLocal++
+        val estado = EstadoReporteSiac.PENDIENTE_ENRUTAR
+        val reporte = ReporteLocal(
+            idLocal = idLocal,
+            folio = null,
+            claveArea = request.claveArea,
+            nombreArea = request.nombreArea,
+            claveServicio = request.claveServicio,
+            nombreServicio = request.nombreServicio,
+            claveColonia = request.claveColonia,
+            nombreColonia = request.nombreColonia.ifBlank {
+                coloniasMock.firstOrNull { it.claveColonia == request.claveColonia }?.nombre.orEmpty()
+            },
+            calle = request.calle,
+            numero = request.numero,
+            entrecalle1 = request.entrecalle1,
+            entrecalle2 = request.entrecalle2,
+            peticion = request.peticion,
+            nombreSolicitante = request.nombreSolicitante,
+            domicilioSolicitante = request.domicilioSolicitante,
+            telefono = request.telefono,
+            mail = request.mail,
+            fotoUriLocal = request.fotoUriLocal,
+            latitud = request.latitud,
+            longitud = request.longitud,
+            estado = estado,
+            estatusTexto = estado.etiqueta,
+            observaciones = "",
+            fechaCaptura = "",
+            fechaModificacion = formatoFecha(ahora),
+            pendienteEnvio = false,
+            ultimoHttpCode = null,
+            ultimoDetalleDiagnostico = estado.etiqueta,
+            creadoEnMillis = ahora,
+            actualizadoEnMillis = ahora
+        )
+        _reportes.value = _reportes.value + reporte
+        return exito(idLocal, estado.etiqueta)
+    }
+
     override suspend fun enviarReportePendiente(idLocal: Long): ResultadoSiac<ResultadoRegistroReporte> {
         delay(150)
         val actual = _reportes.value.firstOrNull { it.idLocal == idLocal }

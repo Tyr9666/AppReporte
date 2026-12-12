@@ -125,6 +125,7 @@ dependencies {
 
     // Red SOAP + Asincronía + Persistencia local (Inciso A)
     implementation(libs.okhttp)
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)

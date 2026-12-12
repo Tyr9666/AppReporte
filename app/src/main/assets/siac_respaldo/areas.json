@@ -1,0 +1,14 @@
+[
+ {
+  "claveArea": 106,
+  "nombre": "ReportedeAseoPublico"
+ },
+ {
+  "claveArea": 109,
+  "nombre": "ReportedeAlumbradoPublico"
+ },
+ {
+  "claveArea": 105,
+  "nombre": "ReportedeParquesyJardines"
+ }
+]

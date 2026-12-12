@@ -8,6 +8,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import com.example.appreporte.data.remote.ClasificadorApi
 import com.example.appreporte.ui.flow.ReporteFlowSession
 import com.example.appreporte.ui.flow.UbicacionReporteActivity
 import com.example.appreporte.ui.navigation.AppNavigator
@@ -69,6 +70,7 @@ class MainActivity : AppCompatActivity(), AppNavigator {
         // El flujo real del Modulo C vive en Activities propias (Ubicacion -> Captura ->
         // Clasificacion -> Folio). Se inicia limpio para no arrastrar un borrador previo.
         ReporteFlowSession.limpiar()
+        ClasificadorApi.despertar()
         startActivity(Intent(this, UbicacionReporteActivity::class.java))
     } // Fin de abrirFlujoNuevoReporte()
 
