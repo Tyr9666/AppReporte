@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="112dp"
+    android:layout_height="112dp"
+    android:layout_marginEnd="10dp">
+
+    <ImageView
+        android:id="@+id/imgFoto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_foto"
+        android:clipToOutline="true"
+        android:contentDescription="Foto de evidencia"
+        android:scaleType="centerCrop" />
+
+    <TextView
+        android:id="@+id/btnQuitarFoto"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="6dp"
+        android:background="@drawable/bg_quitar_foto"
+        android:gravity="center"
+        android:text="×"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+</FrameLayout>
