@@ -42,6 +42,7 @@ object SiacJsonParser {
             val servicio = obj.optStringClean("servicio")
             if (clave.isNotEmpty() && servicio.isNotEmpty()) {
                 val tiempoRaw = obj.optNullableStringClean("tiempoRespuesta")
+                    ?: obj.optNullableStringClean("tiempo")
                 result.add(
                     ServicioSiac(
                         claveServicio = clave,

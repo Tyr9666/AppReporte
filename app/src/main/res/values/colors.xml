@@ -2,4 +2,29 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Identidad guinda / rosa -->
+    <color name="guinda_900">#4A0E1F</color>
+    <color name="guinda_700">#7B1E3A</color>
+    <color name="guinda_500">#9C2A4A</color>
+    <color name="rosa_500">#D96C8E</color>
+    <color name="rosa_300">#E8A0B4</color>
+    <color name="rosa_100">#F8E1E8</color>
+    <color name="rosa_50">#FDF3F6</color>
+
+    <!-- Texto y bordes -->
+    <color name="texto_principal">#2B2B2B</color>
+    <color name="texto_secundario">#6B6B6B</color>
+    <color name="borde">#EAD6DD</color>
+
+    <!-- Estados -->
+    <color name="estado_verde">#2E7D32</color>
+    <color name="estado_verde_suave">#E6F4EA</color>
+    <color name="estado_ambar">#F9A825</color>
+    <color name="estado_ambar_suave">#FFF6DC</color>
+    <color name="estado_azul">#1565C0</color>
+    <color name="estado_azul_suave">#E3F2FD</color>
+    <color name="estado_naranja">#EF6C00</color>
+    <color name="estado_gris">#8E8E8E</color>
+    <color name="estado_gris_claro">#D9D9D9</color>
 </resources>

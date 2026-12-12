@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Clave local de Google Maps: nunca se versiona.
+/app/src/main/res/values/api_key.xml
