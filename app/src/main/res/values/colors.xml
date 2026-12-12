@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="bg_white">#FFFFFFFF</color>
+    <color name="surface_soft">#FFF8F6F4</color>
+    <color name="outline_soft">#FFE4DFE1</color>
+    <color name="negro_accesible">#FF000000</color>
 
-    <!-- Identidad guinda / rosa -->
+    <!-- Identidad guinda / rosa (Modulo C) -->
     <color name="guinda_900">#4A0E1F</color>
     <color name="guinda_700">#7B1E3A</color>
     <color name="guinda_500">#9C2A4A</color>
@@ -17,7 +22,17 @@
     <color name="texto_secundario">#6B6B6B</color>
     <color name="borde">#EAD6DD</color>
 
-    <!-- Estados -->
+    <!-- Colores principales Celaya -->
+    <color name="celaya_guinda">#FF8C1438</color>
+    <color name="celaya_guinda_oscuro">#FF6B122C</color>
+    <color name="celaya_carmesi">#FFC21849</color>
+    <color name="gris_pizarra">#FF474853</color>
+    <color name="gris_pizarra_suave">#CC474853</color>
+    <color name="dorado_arena">#FFDFCFA6</color>
+    <color name="dorado_arena_suave">#40DFCFA6</color>
+    <color name="dorado_institucional">#FFB3934B</color>
+
+    <!-- Estados del flujo (Modulo C) -->
     <color name="estado_verde">#2E7D32</color>
     <color name="estado_verde_suave">#E6F4EA</color>
     <color name="estado_ambar">#F9A825</color>
@@ -27,4 +42,22 @@
     <color name="estado_naranja">#EF6C00</color>
     <color name="estado_gris">#8E8E8E</color>
     <color name="estado_gris_claro">#D9D9D9</color>
+
+    <!-- Colores de estatus (Parte D) -->
+    <color name="status_azul">#FF0072B2</color>
+    <color name="status_azul_bg">#240072B2</color>
+    <color name="status_naranja">#FFE69F00</color>
+    <color name="status_naranja_bg">#2EE69F00</color>
+    <color name="status_verde_azulado">#FF009E73</color>
+    <color name="status_verde_azulado_bg">#24009E73</color>
+    <color name="status_bermellon">#FFD55E00</color>
+    <color name="status_bermellon_bg">#24D55E00</color>
+    <color name="status_purpura_rojizo">#FFCC79A7</color>
+    <color name="status_purpura_rojizo_bg">#2ECC79A7</color>
+
+    <!-- Colores JUMAPA -->
+    <color name="jumapa_azul">#FF0072B2</color>
+    <color name="jumapa_celeste">#FF29B6F6</color>
+    <color name="jumapa_agua_claro">#FFE3F2FD</color>
+    <color name="jumapa_borde">#590072B2</color>
 </resources>

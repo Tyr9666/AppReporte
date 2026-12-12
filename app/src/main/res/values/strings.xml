@@ -1,4 +1,84 @@
 <resources>
-    <string name="app_name">AppReporte</string>
+    <string name="app_name">Reporte Ciudadano</string>
+    <!-- Marcador compatible con GenerateLocalApiKeyTask (lee api_key.xml local si existe) -->
     <string name="api_key" translatable="false">TU_API_KEY_AQUI</string>
+
+    <!-- Identidad institucional -->
+    <string name="brand_title">Celaya es la esperanza</string>
+    <string name="brand_subtitle">Sistema Integral de Atención Ciudadana (SIAC)</string>
+
+    <!-- Pantalla 1: Perfil / Login y Registro -->
+    <string name="tab_registro">Registro</string>
+    <string name="tab_login">Iniciar sesión</string>
+    <string name="titulo_registro">Registro de Ciudadano</string>
+    <string name="subtitulo_registro">Tus datos se guardan en tu dispositivo y se usan para registrar reportes ciudadanos ante el SIAC.</string>
+    <string name="titulo_login">Iniciar Sesión</string>
+    <string name="subtitulo_login">Ingresa con tu correo y contraseña registrados para dar seguimiento a tus reportes.</string>
+    <string name="titulo_editar_perfil">Mi Perfil Ciudadano</string>
+    <string name="subtitulo_editar_perfil">Actualiza tus datos de contacto para tus próximos reportes ante el SIAC.</string>
+    <string name="hint_nombre">Nombre *</string>
+    <string name="hint_apellidos">Apellidos *</string>
+    <string name="hint_correo">Correo electrónico *</string>
+    <string name="hint_password">Contraseña *</string>
+    <string name="hint_confirmar_password">Confirmar contraseña *</string>
+    <string name="hint_telefono">No. de Teléfono (opcional)</string>
+    <string name="hint_direccion">Dirección *</string>
+    <string name="aviso_privacidad_check">Acepto el Aviso de Privacidad</string>
+    <string name="aviso_privacidad_link">Consultar aviso de privacidad integral</string>
+    <string name="aviso_privacidad_titulo">Aviso de Privacidad · SIAC Celaya</string>
+    <string name="aviso_privacidad_texto">El Gobierno Municipal de Celaya, a través del Sistema Integral de Atención Ciudadana (SIAC), utilizará los datos personales recabados (nombre, apellidos, correo electrónico, domicilio y teléfono opcional) exclusivamente para registrar, canalizar y dar seguimiento a tus reportes ciudadanos y notificarte los cambios de estatus.\n\nTus datos se almacenan de forma segura en tu dispositivo para habilitar el registro sin conexión y se transmiten únicamente al servicio web SIAC al enviar una incidencia.</string>
+    <string name="btn_crear_cuenta">Crear cuenta y continuar</string>
+    <string name="btn_entrar">Entrar</string>
+    <string name="btn_guardar_perfil">Guardar cambios</string>
+
+    <!-- Pantalla 2: Inicio -->
+    <string name="inicio_titulo">Reporte Ciudadano</string>
+    <string name="inicio_subtitulo_default">SIAC Celaya</string>
+    <string name="nuevo_registro_titulo">Nuevo registro</string>
+    <string name="nuevo_registro_desc">Reporta alumbrado, aseo público, baches, parques y más servicios de Celaya.</string>
+    <string name="jumapa_card_titulo">¿Reporte de agua o drenaje (JUMAPA)?</string>
+    <string name="jumapa_card_desc">Estas incidencias se atienden en la app oficial de JUMAPA Celaya.</string>
+    <string name="mis_reportes_acceso_titulo">Mis reportes y consulta SIAC</string>
+    <string name="mis_reportes_acceso_desc">Revisa tus reportes enviados, pendientes sin conexión o busca cualquier folio oficial.</string>
+
+    <!-- Pantalla 7: Mis reportes -->
+    <string name="mis_reportes_titulo">Mis Reportes</string>
+    <string name="consulta_folio_titulo">Consultar seguimiento por folio SIAC</string>
+    <string name="hint_folio_ejemplo">Ej. 49294</string>
+    <string name="empty_mis_registros_titulo">Aún no tienes registros</string>
+    <string name="empty_mis_registros_desc">Toca \"Nuevo registro\" en Inicio para crear tu primer reporte ciudadano.</string>
+    <string name="empty_historial_titulo">Historial vacío</string>
+    <string name="empty_historial_desc">Aquí aparecerán tus reportes enviados y cualquier folio SIAC que consultes.</string>
+
+    <!-- Pantalla 8: Detalle de Incidencia -->
+    <string name="detalle_titulo">Detalle de Incidencia</string>
+    <string name="folio_siac_label">FOLIO SIAC</string>
+    <string name="folio_pendiente_asignar">Pendiente de asignar</string>
+    <string name="clasificacion_incidente_label">Clasificación del incidente</string>
+    <string name="offline_alerta_titulo">Se enviará cuando tenga conexión</string>
+    <string name="offline_alerta_desc">Tu reporte está guardado de forma segura en este dispositivo. En cuanto se detecte conexión a internet, se enviará automáticamente al SIAC y recibirás tu folio.</string>
+    <string name="btn_enviar_ahora">Enviar ahora</string>
+    <string name="notif_alerta_titulo">Se le notificará los cambios</string>
+    <string name="notif_alerta_desc">Recibirás un aviso cuando el estatus de tu reporte se actualice en el SIAC.</string>
+    <string name="btn_activar_notif">Activar</string>
+    <string name="timeline_titulo">Línea del tiempo del estatus</string>
+    <string name="descripcion_reporte_titulo">Descripción del reporte</string>
+    <string name="observaciones_municipio_titulo">Observaciones del municipio</string>
+    <string name="diagnostico_siac_titulo">Diagnóstico SIAC</string>
+    <string name="btn_actualizar">Actualizar</string>
+    <string name="btn_inicio">Inicio</string>
+
+    <!-- Pantalla 9: Aviso JUMAPA -->
+    <string name="jumapa_toolbar_titulo">Aviso Importante · JUMAPA</string>
+    <string name="jumapa_header">JUMAPA Celaya</string>
+    <string name="jumapa_aviso_titulo">Las incidencias relacionadas con JUMAPA se realizan en otro lugar</string>
+    <string name="jumapa_aviso_desc">Los reportes de falta de agua, fugas, drenaje, alcantarillado o servicios de agua potable deben registrarse directamente en la aplicación oficial de JUMAPA Celaya para recibir atención inmediata.</string>
+    <string name="jumapa_app_badge">App oficial: JUMAPA Celaya · Google Play</string>
+    <string name="btn_ir_portal_jumapa">Descargar app JUMAPA Celaya</string>
+    <string name="btn_abrir_app_jumapa">Abrir app JUMAPA Celaya</string>
+    <string name="btn_regresar_reporte">Regresar a Reporte Ciudadano</string>
+
+    <!-- Estados de error comunes -->
+    <string name="error_estado_titulo">Ocurrió un problema de comunicación</string>
+    <string name="btn_reintentar">Reintentar</string>
 </resources>

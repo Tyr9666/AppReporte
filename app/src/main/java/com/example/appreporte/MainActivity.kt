@@ -1,166 +1,110 @@
 package com.example.appreporte
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.view.View
-import android.widget.ArrayAdapter
-import android.widget.TextView
-import androidx.lifecycle.lifecycleScope
-import com.example.appreporte.data.model.AreaSiac
-import com.example.appreporte.data.model.ResultadoSiac
-import com.example.appreporte.data.model.ServicioSiac
-import com.example.appreporte.data.repository.JumapaDetector
-import com.example.appreporte.data.repository.SiacRepository
-import com.example.appreporte.data.repository.SiacRepositoryProvider
-import com.example.appreporte.ui.flow.BaseReporteActivity
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import com.example.appreporte.ui.flow.ReporteFlowSession
 import com.example.appreporte.ui.flow.UbicacionReporteActivity
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.textfield.MaterialAutoCompleteTextView
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.launch
+import com.example.appreporte.ui.navigation.AppNavigator
+import com.example.appreporte.ui.screens.AvisoJumapaFragment
+import com.example.appreporte.ui.screens.DetalleIncidenciaFragment
+import com.example.appreporte.ui.screens.InicioFragment
+import com.example.appreporte.ui.screens.MisReportesFragment
+import com.example.appreporte.ui.screens.PerfilFragment
+import com.example.appreporte.ui.util.AdminSesion
 
-/**
- * Inicio / Nuevo registro del Módulo C.
- * Permite elegir área y servicio, avisa de JUMAPA y arranca el flujo de captura.
- */
-class MainActivity : BaseReporteActivity() {
+class MainActivity : AppCompatActivity(), AppNavigator {
 
-    private lateinit var repositorio: SiacRepository
-    private var areas: List<AreaSiac> = emptyList()
-    private var servicios: List<ServicioSiac> = emptyList()
-    private var areaSeleccionada: AreaSiac? = null
-    private var servicioSeleccionado: ServicioSiac? = null
-
-    private lateinit var actvArea: MaterialAutoCompleteTextView
-    private lateinit var actvServicio: MaterialAutoCompleteTextView
-    private lateinit var txtPendientes: TextView
+    private lateinit var adminSesion: AdminSesion
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        aplicarInsets(findViewById(R.id.root))
-        configurarHeader(
-            titulo = "Reporte Ciudadano",
-            subtitulo = "Celaya, Guanajuato",
-            mostrarRegresar = false
-        )
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
 
-        repositorio = SiacRepositoryProvider.obtener(this)
+        adminSesion = AdminSesion(this)
 
-        actvArea = findViewById(R.id.actvArea)
-        actvServicio = findViewById(R.id.actvServicio)
-        txtPendientes = findViewById(R.id.txtPendientes)
-        actvServicio.isEnabled = false
-
-        findViewById<View>(R.id.btnNuevoReporte).setOnClickListener { iniciarReporte() }
-        findViewById<View>(R.id.btnJumapa).setOnClickListener { mostrarAvisoJumapa() }
-
-        observarPendientes()
-        cargarAreas()
-    }
-
-    private fun observarPendientes() {
-        lifecycleScope.launch {
-            repositorio.reportesPendientesCount.collect { cantidad ->
-                txtPendientes.text = if (cantidad == 0) {
-                    "Sin reportes pendientes de envío"
-                } else {
-                    "$cantidad reporte(s) pendiente(s) de envío"
-                }
+        // Verificar sesion activa al iniciar la aplicacion
+        if (savedInstanceState == null) {
+            val fragmentoInicial: Fragment = if (adminSesion.haySesionActiva()) {
+                InicioFragment()
+            } else {
+                PerfilFragment.nuevaInstancia(modoEdicion = false)
             }
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.contenedorFragmentos, fragmentoInicial)
+                .commit()
         }
-    }
+    } // Fin del onCreate
 
-    private fun cargarAreas() {
-        lifecycleScope.launch {
-            when (val resultado = repositorio.obtenerAreas()) {
-                is ResultadoSiac.Exito -> {
-                    areas = resultado.datos
-                    actvArea.setAdapter(adaptador(areas.map { "${it.claveArea} · ${it.nombreLegible}" }))
-                    actvArea.setOnItemClickListener { _, _, posicion, _ ->
-                        areas.getOrNull(posicion)?.let { seleccionarArea(it) }
-                    }
-                }
-                is ResultadoSiac.Error -> {
-                    snack("No se pudieron cargar las áreas: ${resultado.mensaje}")
-                }
-            }
+    override fun abrirPerfil(modoEdicion: Boolean) {
+        if (modoEdicion) {
+            cambiarFragmento(PerfilFragment.nuevaInstancia(modoEdicion = true), agregarAPila = true)
+        } else {
+            supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+            cambiarFragmento(PerfilFragment.nuevaInstancia(modoEdicion = false), agregarAPila = false)
         }
-    }
+    } // Fin de abrirPerfil()
 
-    private fun seleccionarArea(area: AreaSiac) {
-        areaSeleccionada = area
-        servicioSeleccionado = null
-        servicios = emptyList()
-        actvArea.setText("${area.claveArea} · ${area.nombreLegible}", false)
-        actvServicio.setText("", false)
-        actvServicio.isEnabled = false
-
-        lifecycleScope.launch {
-            when (val resultado = repositorio.obtenerServiciosPorArea(area.claveArea)) {
-                is ResultadoSiac.Exito -> {
-                    servicios = resultado.datos
-                    actvServicio.isEnabled = servicios.isNotEmpty()
-                    actvServicio.setAdapter(adaptador(servicios.map { "${it.claveServicio} · ${it.servicio}" }))
-                    actvServicio.setOnItemClickListener { _, _, posicion, _ ->
-                        servicios.getOrNull(posicion)?.let { seleccionarServicio(it) }
-                    }
-                }
-                is ResultadoSiac.Error -> {
-                    snack("No se pudieron cargar los servicios: ${resultado.mensaje}")
-                }
-            }
+    override fun abrirInicio(limpiarPila: Boolean) {
+        if (limpiarPila) {
+            supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+            cambiarFragmento(InicioFragment(), agregarAPila = false)
+        } else {
+            cambiarFragmento(InicioFragment(), agregarAPila = true)
         }
-    }
+    } // Fin de abrirInicio()
 
-    private fun seleccionarServicio(servicio: ServicioSiac) {
-        servicioSeleccionado = servicio
-        actvServicio.setText("${servicio.claveServicio} · ${servicio.servicio}", false)
-    }
-
-    private fun iniciarReporte() {
-        val area = areaSeleccionada
-        if (area == null) {
-            snack("Selecciona un área municipal.")
-            return
-        }
-        val servicio = servicioSeleccionado
-        if (servicio == null) {
-            snack("Selecciona el servicio que deseas reportar.")
-            return
-        }
-        if (JumapaDetector.esAreaJumapa(area.nombreLegible)) {
-            mostrarAvisoJumapa()
-            return
-        }
-
-        ReporteFlowSession.nuevo(area, servicio)
+    override fun abrirFlujoNuevoReporte() {
+        // El flujo real del Modulo C vive en Activities propias (Ubicacion -> Captura ->
+        // Clasificacion -> Folio). Se inicia limpio para no arrastrar un borrador previo.
+        ReporteFlowSession.limpiar()
         startActivity(Intent(this, UbicacionReporteActivity::class.java))
-    }
+    } // Fin de abrirFlujoNuevoReporte()
 
-    private fun mostrarAvisoJumapa() {
-        MaterialAlertDialogBuilder(this)
-            .setTitle("Este reporte corresponde a JUMAPA")
-            .setMessage(
-                "Los problemas de agua potable, fugas, medidores y drenaje se atienden " +
-                    "en la ventanilla virtual de JUMAPA. No se registrarán como reporte SIAC."
-            )
-            .setPositiveButton("Ir al portal") { _, _ -> abrirUrl(repositorio.jumapaPortalUrl) }
-            .setNegativeButton("Cancelar", null)
-            .show()
-    }
+    override fun abrirMisReportes(tabInicial: Int) {
+        cambiarFragmento(MisReportesFragment.nuevaInstancia(tabInicial), agregarAPila = true)
+    } // Fin de abrirMisReportes()
 
-    private fun abrirUrl(url: String) {
-        try {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-        } catch (_: Exception) {
-            snack("No se encontró una aplicación para abrir el portal de JUMAPA.")
+    override fun abrirDetalle(idLocal: Long) {
+        cambiarFragmento(DetalleIncidenciaFragment.nuevaInstancia(idLocal), agregarAPila = true)
+    } // Fin de abrirDetalle()
+
+    override fun abrirAvisoJumapa() {
+        cambiarFragmento(AvisoJumapaFragment(), agregarAPila = true)
+    } // Fin de abrirAvisoJumapa()
+
+    override fun regresar() {
+        if (supportFragmentManager.backStackEntryCount > 0) {
+            supportFragmentManager.popBackStack()
+        } else {
+            onBackPressedDispatcher.onBackPressed()
         }
-    }
+    } // Fin de regresar()
 
-    private fun adaptador(elementos: List<String>): ArrayAdapter<String> {
-        return ArrayAdapter(this, android.R.layout.simple_list_item_1, elementos)
-    }
-}
+    private fun cambiarFragmento(fragmento: Fragment, agregarAPila: Boolean) {
+        val transaccion = supportFragmentManager.beginTransaction()
+            .setCustomAnimations(
+                android.R.anim.fade_in,
+                android.R.anim.fade_out,
+                android.R.anim.fade_in,
+                android.R.anim.fade_out
+            )
+            .replace(R.id.contenedorFragmentos, fragmento)
+
+        if (agregarAPila) {
+            transaccion.addToBackStack(fragmento::class.java.simpleName)
+        }
+        transaccion.commit()
+    } // Fin de cambiarFragmento()
+} // Fin de la clase

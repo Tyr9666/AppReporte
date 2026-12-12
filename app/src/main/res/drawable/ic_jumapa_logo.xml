@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Gota de agua azul JUMAPA -->
+    <path
+        android:fillColor="#0072B2"
+        android:pathData="M50,8 C76,40 84,62 78,76 C71,92 29,92 22,76 C16,62 24,40 50,8 Z" />
+    <!-- Brillo superior -->
+    <path
+        android:fillColor="#29B6F6"
+        android:pathData="M50,12 C69,37 76,55 72,67 C60,72 38,65 28,67 C24,55 31,37 50,12 Z" />
+    <!-- Ola blanca -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M27,66 Q38,56 50,65 Q62,74 73,63"
+        android:strokeWidth="6.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Destello -->
+    <path
+        android:fillAlpha="0.5"
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,36 m-6,0 a6,6 0 1,1 12,0 a6,6 0 1,1 -12,0" />
+    <!-- Punto verde -->
+    <path
+        android:fillColor="#009E73"
+        android:pathData="M78,22 m-7,0 a7,7 0 1,1 14,0 a7,7 0 1,1 -14,0" />
+</vector>
