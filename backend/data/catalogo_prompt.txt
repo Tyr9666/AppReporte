@@ -1,0 +1,50 @@
+ÁREA 106: Reporte de Aseo Publico
+  - 57: Inspeccion
+  - 58: Recoleccion Domiciliaria
+  - 59: Servicio De Recoleccion Especial (Comercios E Industrias)
+  - 60: Servicio De Recoleccion Especial (Articulos Varios)
+  - 61: Servicio De Barrido Manual
+  - 62: Otros(Aseo Publico)
+  - 155: Reportar No Paso La Ruta De Recolección
+  - 156: Reportar Al Personal De Aseo Publico
+ÁREA 109: Reporte de Alumbrado Publico
+  - 1: Apoyo Bajadas De Energía Eléctrica
+  - 3: Circuito Apagado
+  - 6: Colocación De Cristal
+  - 11: Enderezar Ancla
+  - 12: Revisión De Alumbrado
+  - 15: Lampara Apagada
+  - 16: Remplazo De Lampara
+  - 17: Lampara Encendida
+  - 18: Lampara Prende Y Apaga
+  - 19: Lampara Y Poste
+  - 20: Limpieza De Lampara
+  - 21: Poste Dañado
+  - 26: Revisión De Lampara No Conformidad
+  - 27: Lampara Por Caer
+  - 28: Lampara Abierta
+  - 31: Linea De Alumbrado Colgada
+  - 32: Revisión De Circuito
+  - 34: Otro
+  - 36: Circuito Encendido
+  - 153: Luminarias Sin Funcionamiento En Cualquier Vialidad
+  - 154: Reportar Al Personal De Alumbrado
+ÁREA 105: Reporte de Parques y Jardines
+  - 38: Limpieza De Area Verde Comun Solo Deshierbe
+  - 41: Limpieza Y Mantenimiento De Camellones.
+  - 42: Arboles En Peligro De Caerse
+  - 43: Poda De Arboles Tapando Visibilidad
+  - 44: Apoyo A Siniestros Y Eventualidades
+  - 45: Mantenimiento De Area Verde Comun
+  - 46: Recoleccion De Poda En Areas Verdes Comunes
+  - 47: Poda O Tala En Areas Comunes Verdes
+  - 48: Limpieza De Graffitis En Puentes
+  - 49: Apoyo En Areas Verdes Comunidades
+  - 50: Arboles Caidos
+  - 51: Otro (En Parques Y Jardines)
+  - 52: Mantenimiento De Juegos
+  - 54: Otros
+  - 56: Mantenimento De Areas Verdes Comunes
+  - 149: Retiro De Enjambres De Abejas
+  - 157: Rehabilitación De Área Verde
+  - 158: Rehabilitación De Juegos

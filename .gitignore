@@ -8,6 +8,10 @@
 .externalNativeBuild
 .cxx
 local.properties
+backend/.env
+backend/__pycache__/
+*.pyc
+backend/.venv/
 
 # Clave local de Google Maps: nunca se versiona.
 /app/src/main/res/values/api_key.xml

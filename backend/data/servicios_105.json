@@ -1,0 +1,210 @@
+[
+ {
+  "claveServicio": 37,
+  "servicio": "RECOLECCION PODA DE RAMAS Y PASTO A PARTICULARES",
+  "descripcion": "SERVICIO DE RECOLECCION DE PODA CON COSTO POR METRO CUBICO",
+  "tiempoRespuesta": "3    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 38,
+  "servicio": "LIMPIEZA DE AREA VERDE COMUN SOLO DESHIERBE",
+  "descripcion": "",
+  "tiempoRespuesta": "15   ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 39,
+  "servicio": "COTIZACION DE PODA Y/O TALA DE ARBOLES EN PREDIOS PARTICULARES",
+  "descripcion": "SERVICIO DE PODA O TALA CON COSTO POR HORA",
+  "tiempoRespuesta": "3    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 40,
+  "servicio": "COTIZACION DE LIMPIEZA DE LOTES BALDIOS (PREDIO PARTICULAR)",
+  "descripcion": "",
+  "tiempoRespuesta": "5    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 41,
+  "servicio": "LIMPIEZA Y MANTENIMIENTO DE CAMELLONES.",
+  "descripcion": "",
+  "tiempoRespuesta": "30   ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 42,
+  "servicio": "ARBOLES EN PELIGRO DE CAERSE",
+  "descripcion": "",
+  "tiempoRespuesta": "2    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 43,
+  "servicio": "PODA DE ARBOLES TAPANDO VISIBILIDAD",
+  "descripcion": "",
+  "tiempoRespuesta": "15   ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 44,
+  "servicio": "APOYO A SINIESTROS Y EVENTUALIDADES",
+  "descripcion": "",
+  "tiempoRespuesta": "1    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 45,
+  "servicio": "MANTENIMIENTO DE AREA VERDE COMUN",
+  "descripcion": "",
+  "tiempoRespuesta": "30   ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 46,
+  "servicio": "RECOLECCION DE PODA EN AREAS VERDES COMUNES",
+  "descripcion": "",
+  "tiempoRespuesta": "5    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 47,
+  "servicio": "PODA O TALA EN AREAS COMUNES VERDES",
+  "descripcion": "",
+  "tiempoRespuesta": "30   ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 48,
+  "servicio": "LIMPIEZA DE GRAFFITIS EN PUENTES",
+  "descripcion": "",
+  "tiempoRespuesta": "15   ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 49,
+  "servicio": "APOYO EN AREAS VERDES COMUNIDADES",
+  "descripcion": "",
+  "tiempoRespuesta": "30   ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 50,
+  "servicio": "ARBOLES CAIDOS",
+  "descripcion": "",
+  "tiempoRespuesta": "1    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 51,
+  "servicio": "Otro (En parques y Jardines)",
+  "descripcion": "",
+  "tiempoRespuesta": "1    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 52,
+  "servicio": "MANTENIMIENTO DE JUEGOS",
+  "descripcion": "",
+  "tiempoRespuesta": "5    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 53,
+  "servicio": "FABRICACION DE JUEGOS",
+  "descripcion": "",
+  "tiempoRespuesta": "5    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 54,
+  "servicio": "OTROS",
+  "descripcion": "",
+  "tiempoRespuesta": "1    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 55,
+  "servicio": "CONSTRUCCION TROTA PISTA",
+  "descripcion": "",
+  "tiempoRespuesta": "5    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 56,
+  "servicio": "MANTENIMENTO DE AREAS VERDES COMUNES",
+  "descripcion": "",
+  "tiempoRespuesta": "5    ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 149,
+  "servicio": "RETIRO DE ENJAMBRES DE ABEJAS ",
+  "descripcion": "RETIRO DE ENJAMBRE DE ABEJAS EN VIALIDAD PUBLICA ",
+  "tiempoRespuesta": "10 DÍ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 150,
+  "servicio": "RETIRO DE ENJAMBRES DE ABEJAS ",
+  "descripcion": "RETIRO DE ENJAMBRE DE ABEJAS EN VIALIDAD PUBLICA ",
+  "tiempoRespuesta": "10 DÍ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 151,
+  "servicio": "RETIRO DE ENJAMBRES DE ABEJAS ",
+  "descripcion": "RETIRO DE ENJAMBRE DE ABEJAS EN ZONAS PUBLICA ",
+  "tiempoRespuesta": "10 DÍ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 157,
+  "servicio": "REHABILITACIÓN DE ÁREA VERDE",
+  "descripcion": "REHABILITACIÓN DE ÁREA VERDE",
+  "tiempoRespuesta": null,
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 158,
+  "servicio": "REHABILITACIÓN DE JUEGOS",
+  "descripcion": "REHABILITACIÓN DE JUEGOS",
+  "tiempoRespuesta": null,
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ },
+ {
+  "claveServicio": 152,
+  "servicio": "RETIRO DE ENJAMBRES DE ABEJAS ",
+  "descripcion": "RETIRO DE ENJAMBRE DE ABEJAS EN ZONAS PUBLICA ",
+  "tiempoRespuesta": "10 DÍ",
+  "Direccion": "DIRECCIÓN GENERAL DE SERVICIOS MUNICIPALES (CELAYA)",
+  "Departamento": "PARQUES Y JARDINES"
+ }
+]
