@@ -46,6 +46,7 @@ object EstadoUi {
             EstadoReporteSiac.EN_PROCESO -> R.color.estado_naranja
             EstadoReporteSiac.TERMINADO -> R.color.estado_verde
             EstadoReporteSiac.NO_PROCEDE -> R.color.guinda_500
+            EstadoReporteSiac.PENDIENTE_ENRUTAR -> R.color.estado_gris
             EstadoReporteSiac.DESCONOCIDO -> R.color.estado_gris
         }
         return ContextCompat.getColor(context, colorRes)
@@ -57,6 +58,7 @@ object EstadoUi {
         EstadoReporteSiac.EN_PROCESO -> "En proceso"
         EstadoReporteSiac.TERMINADO -> "Terminado"
         EstadoReporteSiac.NO_PROCEDE -> "No procede"
+        EstadoReporteSiac.PENDIENTE_ENRUTAR -> EstadoReporteSiac.PENDIENTE_ENRUTAR.etiqueta
         EstadoReporteSiac.DESCONOCIDO -> "Desconocido"
     }
 
@@ -85,8 +87,25 @@ object EstadoUi {
         val indiceActual = ordenSecuencial.indexOf(estadoActual)
         val gris = ContextCompat.getColor(contexto, R.color.estado_gris_claro)
 
-        pasos.forEachIndexed { indice, paso ->
+        val pasosAMostrar = if (estadoActual == EstadoReporteSiac.PENDIENTE_ENRUTAR) {
+            listOf(
+                Paso(
+                    EstadoReporteSiac.PENDIENTE_ENRUTAR,
+                    "Recibido, pendiente de enrutar",
+                    "Recibimos tu reporte y lo turnaremos a la dependencia correspondiente"
+                ),
+                Paso(EstadoReporteSiac.NUEVO, "Turnado a dependencia", "En espera de asignación"),
+                Paso(EstadoReporteSiac.EN_PROCESO, "En proceso", "La dependencia atiende el reporte"),
+                Paso(EstadoReporteSiac.TERMINADO, "Terminado", "Incidencia atendida")
+            )
+        } else {
+            pasos
+        }
+
+        pasosAMostrar.forEachIndexed { indice, paso ->
             val activo = when {
+                estadoActual == EstadoReporteSiac.PENDIENTE_ENRUTAR ->
+                    paso.estado == EstadoReporteSiac.PENDIENTE_ENRUTAR
                 estadoActual == EstadoReporteSiac.NO_PROCEDE ->
                     paso.estado == EstadoReporteSiac.NO_PROCEDE
                 indiceActual >= 0 -> {
@@ -116,7 +135,7 @@ object EstadoUi {
             }
             indicador.addView(punto)
 
-            if (indice < pasos.lastIndex) {
+            if (indice < pasosAMostrar.lastIndex) {
                 val linea = View(contexto).apply {
                     layoutParams = LinearLayout.LayoutParams(dp(contexto, 2), dp(contexto, 30))
                     setBackgroundColor(color)
@@ -131,7 +150,7 @@ object EstadoUi {
 
             val textos = LinearLayout(contexto).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(dp(contexto, 12), 0, 0, if (indice < pasos.lastIndex) dp(contexto, 16) else 0)
+                setPadding(dp(contexto, 12), 0, 0, if (indice < pasosAMostrar.lastIndex) dp(contexto, 16) else 0)
             }
 
             val titulo = TextView(contexto).apply {

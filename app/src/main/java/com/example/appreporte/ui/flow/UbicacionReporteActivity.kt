@@ -62,6 +62,7 @@ class UbicacionReporteActivity : BaseReporteActivity() {
 
     private var colonias: List<ColoniaSiac> = emptyList()
     private var coloniaSeleccionada: ColoniaSiac? = null
+    private var avisoRespaldoMostrado = false
 
     private val borrador get() = ReporteFlowSession.borrador
 
@@ -175,6 +176,13 @@ class UbicacionReporteActivity : BaseReporteActivity() {
                             coloniaSeleccionada = colonia
                             actvColonia.setText(colonia.nombre, false)
                         }
+                    }
+                    if (resultado.desdeCache &&
+                        resultado.diagnostico?.exitoso == false &&
+                        !avisoRespaldoMostrado
+                    ) {
+                        avisoRespaldoMostrado = true
+                        snack("Sin conexión con el municipio: usando catálogo guardado")
                     }
                 }
                 is ResultadoSiac.Error -> {

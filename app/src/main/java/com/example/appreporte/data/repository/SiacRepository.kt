@@ -52,6 +52,11 @@ interface SiacRepository {
     ): ResultadoSiac<ResultadoRegistroReporte>
 
     /**
+     * Guarda localmente un reporte recibido sin enviarlo al SIAC (estado PENDIENTE_ENRUTAR).
+     */
+    suspend fun guardarReporteSinEnvio(request: ReporteSiacRequest): ResultadoSiac<Long>
+
+    /**
      * Reintenta enviar un reporte guardado localmente como pendiente de envío.
      */
     suspend fun enviarReportePendiente(idLocal: Long): ResultadoSiac<ResultadoRegistroReporte>

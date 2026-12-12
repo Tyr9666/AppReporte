@@ -5,4 +5,12 @@
         <domain includeSubdomains="true">td.celaya.biz</domain>
         <domain includeSubdomains="true">jumapacelaya.gob.mx</domain>
     </domain-config>
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">hackaton2026.celaya.gob.mx</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/intermedio_celaya" />
+        </trust-anchors>
+    </domain-config>
 </network-security-config>

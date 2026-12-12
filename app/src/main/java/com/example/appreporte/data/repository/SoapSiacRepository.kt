@@ -2,11 +2,12 @@ package com.example.appreporte.data.repository
 
 import android.content.Context
 import com.example.appreporte.data.local.AppReporteDatabase
+import com.example.appreporte.data.local.CatalogoRespaldo
 import com.example.appreporte.data.remote.SiacSoapClient
 
 /**
  * Capa de SIAC conectada al WebService real:
- * `http://td.celaya.biz:9095/WebService.asmx` (namespace `http://siacApp.gob/`).
+ * `https://hackaton2026.celaya.gob.mx/WebService.asmx` (namespace `http://siacApp.gob/`).
  *
  * Envuelve a [SiacRepositoryImpl] para dejar un nombre explícito de la variante
  * conectada y permitir alternar con [MockSiacRepository] desde
@@ -21,13 +22,15 @@ class SoapSiacRepository private constructor(
             context: Context,
             soapClient: SiacSoapClient = SiacSoapClient()
         ): SoapSiacRepository {
+            val appContext = context.applicationContext
             val dao = AppReporteDatabase
-                .getInstance(context.applicationContext)
+                .getInstance(appContext)
                 .siacDao()
             return SoapSiacRepository(
                 SiacRepositoryImpl(
                     dao = dao,
-                    soapClient = soapClient
+                    soapClient = soapClient,
+                    catalogoRespaldo = CatalogoRespaldo(appContext)
                 )
             )
         }

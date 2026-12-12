@@ -7,13 +7,13 @@ import com.example.appreporte.util.NetworkUtils
  * Punto único para obtener la implementación de SIAC que consume la UI.
  *
  * Para alternar entre datos falsos y el servicio real:
- *  - Deja [usarMock] en `true` para probar sin servidor (modo por defecto).
- *  - Cambia [usarMock] a `false` y llama a [reiniciar] antes de abrir la UI
- *    para consumir `http://td.celaya.biz:9095/WebService.asmx`.
+ *  - Cambia [usarMock] a `true` para probar sin servidor.
+ *  - Deja [usarMock] en `false` (modo por defecto) para consumir
+ *    `https://hackaton2026.celaya.gob.mx/WebService.asmx`.
  */
 object SiacRepositoryProvider {
 
-    const val MOCK_POR_DEFECTO = true
+    const val MOCK_POR_DEFECTO = false
 
     @Volatile
     var usarMock: Boolean = MOCK_POR_DEFECTO

@@ -253,10 +253,10 @@ class DetalleIncidenciaFragment : Fragment() {
         val estilo = UtilidadesUi.obtenerEstiloEstatus(rep.estado, rep.pendienteEnvio)
 
         // Encabezado del folio y estatus
-        tvFolioNumero.text = if (!rep.folio.isNullOrBlank()) {
-            "#${rep.folio}"
-        } else {
-            getString(R.string.folio_pendiente_asignar)
+        tvFolioNumero.text = when {
+            !rep.folio.isNullOrBlank() -> "#${rep.folio}"
+            rep.estado == EstadoReporteSiac.PENDIENTE_ENRUTAR -> "Pendiente de enrutar"
+            else -> getString(R.string.folio_pendiente_asignar)
         }
         cardEncabezadoFolio.strokeColor = ContextCompat.getColor(ctx, estilo.colorAcentoRes)
 
@@ -275,6 +275,8 @@ class DetalleIncidenciaFragment : Fragment() {
         } else {
             cardAlertaSinConexion.visibility = View.GONE
         }
+        btnActualizarDetalle.visibility =
+            if (rep.estado == EstadoReporteSiac.PENDIENTE_ENRUTAR) View.GONE else View.VISIBLE
 
         // Linea del tiempo del estatus
         actualizarLineaTiempo(rep)
@@ -347,9 +349,11 @@ class DetalleIncidenciaFragment : Fragment() {
     } // Fin de cargarDatosReporte()
 
     private fun actualizarLineaTiempo(rep: ReporteLocal) {
+        val esPendienteEnrutar = rep.estado == EstadoReporteSiac.PENDIENTE_ENRUTAR
         val esPendiente = rep.pendienteEnvio || rep.estado == EstadoReporteSiac.PENDIENTE_ENVIO
         val esNoProcede = rep.estado == EstadoReporteSiac.NO_PROCEDE
         val nivel = when {
+            esPendienteEnrutar -> 0
             esPendiente -> 0
             rep.estado == EstadoReporteSiac.NUEVO -> 1
             rep.estado == EstadoReporteSiac.EN_PROCESO -> 2
@@ -361,23 +365,24 @@ class DetalleIncidenciaFragment : Fragment() {
         val fechaCaptura = UtilidadesUi.formatearFechaSiac(rep.fechaCaptura)
         val fechaMod = UtilidadesUi.formatearFechaSiac(rep.fechaModificacion)
 
-        // Paso 0: Pendiente de envio
-        tvPaso0Desc.text = if (esPendiente) {
-            "Capturado el $fechaLocal. En espera de conexión a internet."
-        } else {
-            "Capturado el $fechaLocal y enviado al servidor SIAC."
+        // Paso 0: Pendiente de envio o recibido pendiente de enrutar
+        tvPaso0Desc.text = when {
+            esPendienteEnrutar -> "Recibido el $fechaLocal. Pendiente de enrutar a la dependencia."
+            esPendiente -> "Capturado el $fechaLocal. En espera de conexión a internet."
+            else -> "Capturado el $fechaLocal y enviado al servidor SIAC."
         }
         pintarNodo(
             punto = puntoPaso0,
             linea = lineaPaso0,
             titulo = tvPaso0Titulo,
-            colorRes = R.color.status_bermellon,
+            colorRes = if (esPendienteEnrutar) R.color.estado_gris else R.color.status_bermellon,
             activo = true,
-            lineaActiva = !esPendiente
+            lineaActiva = !esPendiente && !esPendienteEnrutar
         )
 
         // Paso 1: Recibido
         tvPaso1Desc.text = when {
+            esPendienteEnrutar -> "Se turnará a la dependencia correspondiente."
             nivel >= 1 && fechaCaptura.isNotBlank() -> "Registrado en SIAC · $fechaCaptura"
             nivel >= 1 -> "Registrado en el SIAC con folio oficial."
             else -> "Se asignará un folio al conectarse."
@@ -478,6 +483,14 @@ class DetalleIncidenciaFragment : Fragment() {
 
     private fun refrescarOReenviarReporte() {
         val rep = reporteActual ?: return
+        if (rep.estado == EstadoReporteSiac.PENDIENTE_ENRUTAR) {
+            Toast.makeText(
+                requireContext(),
+                "Recibido, pendiente de enrutar.",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
         UtilidadesUi.ocultarError(vistaErrorDetalle)
         btnActualizarDetalle.isEnabled = false
         btnEnviarAhora.isEnabled = false

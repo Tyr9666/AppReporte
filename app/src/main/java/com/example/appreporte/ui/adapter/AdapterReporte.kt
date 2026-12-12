@@ -51,10 +51,11 @@ class AdapterReporte(
         val tvFechaReporte: TextView = itemView.findViewById(R.id.tvFechaReporte)
 
         fun bind(rep: ReporteLocal, context: Context, clickListener: (ReporteLocal) -> Unit) {
-            tvFolioReporte.text = if (!rep.folio.isNullOrBlank()) {
-                "Folio #${rep.folio}"
-            } else {
-                "Folio pendiente"
+            tvFolioReporte.text = when {
+                !rep.folio.isNullOrBlank() -> "Folio #${rep.folio}"
+                rep.estado == com.example.appreporte.data.model.EstadoReporteSiac.PENDIENTE_ENRUTAR ->
+                    "Pendiente de enrutar"
+                else -> "Folio pendiente"
             }
 
             val estilo = UtilidadesUi.obtenerEstiloEstatus(rep.estado, rep.pendienteEnvio)

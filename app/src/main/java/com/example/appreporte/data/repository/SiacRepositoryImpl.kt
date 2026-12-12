@@ -1,8 +1,10 @@
 package com.example.appreporte.data.repository
 
 import android.content.Context
+import android.util.Log
 import com.example.appreporte.data.local.AppReporteDatabase
 import com.example.appreporte.data.local.AreaEntity
+import com.example.appreporte.data.local.CatalogoRespaldo
 import com.example.appreporte.data.local.CiudadanoEntity
 import com.example.appreporte.data.local.ColoniaEntity
 import com.example.appreporte.data.local.ReporteLocalEntity
@@ -19,6 +21,7 @@ import com.example.appreporte.data.model.ReporteSiacRequest
 import com.example.appreporte.data.model.ResultadoRegistroReporte
 import com.example.appreporte.data.model.ResultadoSiac
 import com.example.appreporte.data.model.ServicioSiac
+import com.example.appreporte.data.remote.SiacCallResult
 import com.example.appreporte.data.remote.SiacHttpException
 import com.example.appreporte.data.remote.SiacSoapClient
 import com.example.appreporte.data.remote.SiacSoapConfig
@@ -33,7 +36,8 @@ class SiacRepositoryImpl(
     private val dao: SiacDao,
     private val soapClient: SiacSoapClient = SiacSoapClient(),
     private val cacheTtlMillis: Long = SiacSoapConfig.CACHE_TTL_MILLIS,
-    private val clock: () -> Long = { System.currentTimeMillis() }
+    private val clock: () -> Long = { System.currentTimeMillis() },
+    private val catalogoRespaldo: CatalogoRespaldo? = null
 ) : SiacRepository {
 
     private val _ultimoDiagnostico = MutableStateFlow<DiagnosticoSiac?>(null)
@@ -48,26 +52,15 @@ class SiacRepositoryImpl(
         dao.observePerfilCiudadano().map { it?.toDomain() }
 
     override suspend fun obtenerAreas(forzarRecarga: Boolean): ResultadoSiac<List<AreaSiac>> {
-        val cached = dao.getAreas().map { it.toDomain() }
-        val lastUpdated = dao.getCatalogoTimestamp("areas")
-        if (!forzarRecarga && cached.isNotEmpty() && isCacheValid(lastUpdated)) {
-            return ResultadoSiac.Exito(cached, desdeCache = true, diagnostico = _ultimoDiagnostico.value)
-        }
-
-        return try {
-            val remote = soapClient.fetchAreas()
-            _ultimoDiagnostico.value = remote.diagnostico
-            dao.replaceAreas(remote.data.map { it.toEntity() }, clock())
-            ResultadoSiac.Exito(remote.data, desdeCache = false, diagnostico = remote.diagnostico)
-        } catch (e: Exception) {
-            val diag = extractDiagnostico("ConsultaCatalogosSIAC(catalogoAreas)", e)
-            _ultimoDiagnostico.value = diag
-            if (cached.isNotEmpty()) {
-                ResultadoSiac.Exito(cached, desdeCache = true, diagnostico = diag)
-            } else {
-                ResultadoSiac.Error(diag.detalle, diagnostico = diag, causa = e)
-            }
-        }
+        return obtenerCatalogoConRespaldo(
+            operacion = "ConsultaCatalogosSIAC(catalogoAreas)",
+            forzarRecarga = forzarRecarga,
+            leerCache = { dao.getAreas().map { it.toDomain() } },
+            leerTimestamp = { dao.getCatalogoTimestamp("areas") },
+            consultarRed = { soapClient.fetchAreas() },
+            guardarCache = { datos, ahora -> dao.replaceAreas(datos.map { it.toEntity() }, ahora) },
+            leerRespaldo = { catalogoRespaldo?.areas().orEmpty() }
+        )
     }
 
     override suspend fun obtenerServiciosPorArea(
@@ -78,49 +71,74 @@ class SiacRepositoryImpl(
         if (areaKey.isEmpty()) {
             return ResultadoSiac.Error("La claveArea es obligatoria para consultar servicios.")
         }
+        return obtenerCatalogoConRespaldo(
+            operacion = "ConsultaCatalogosSIAC(catalogoServiciosxArea:$areaKey)",
+            forzarRecarga = forzarRecarga,
+            leerCache = { dao.getServiciosPorArea(areaKey).map { it.toDomain() } },
+            leerTimestamp = { dao.getCatalogoTimestamp("servicios_$areaKey") },
+            consultarRed = { soapClient.fetchServiciosPorArea(areaKey) },
+            guardarCache = { datos, ahora ->
+                dao.replaceServiciosPorArea(areaKey, datos.map { it.toEntity() }, ahora)
+            },
+            leerRespaldo = { catalogoRespaldo?.serviciosPorArea(areaKey).orEmpty() }
+        )
+    }
 
-        val cached = dao.getServiciosPorArea(areaKey).map { it.toDomain() }
-        val lastUpdated = dao.getCatalogoTimestamp("servicios_$areaKey")
+    override suspend fun obtenerColonias(forzarRecarga: Boolean): ResultadoSiac<List<ColoniaSiac>> {
+        return obtenerCatalogoConRespaldo(
+            operacion = "ConsultaCatalogosSIAC(catalogoColonias)",
+            forzarRecarga = forzarRecarga,
+            leerCache = { dao.getColonias().map { it.toDomain() } },
+            leerTimestamp = { dao.getCatalogoTimestamp("colonias") },
+            consultarRed = { soapClient.fetchColonias() },
+            guardarCache = { datos, ahora -> dao.replaceColonias(datos.map { it.toEntity() }, ahora) },
+            leerRespaldo = { catalogoRespaldo?.colonias().orEmpty() }
+        )
+    }
+
+    private suspend fun <T> obtenerCatalogoConRespaldo(
+        operacion: String,
+        forzarRecarga: Boolean,
+        leerCache: suspend () -> List<T>,
+        leerTimestamp: suspend () -> Long?,
+        consultarRed: suspend () -> SiacCallResult<List<T>>,
+        guardarCache: suspend (List<T>, Long) -> Unit,
+        leerRespaldo: suspend () -> List<T>
+    ): ResultadoSiac<List<T>> {
+        val cached = leerCache()
+        val lastUpdated = leerTimestamp()
         if (!forzarRecarga && cached.isNotEmpty() && isCacheValid(lastUpdated)) {
-            return ResultadoSiac.Exito(cached, desdeCache = true, diagnostico = _ultimoDiagnostico.value)
+            return ResultadoSiac.Exito(cached, desdeCache = true, diagnostico = null)
         }
 
         return try {
-            val remote = soapClient.fetchServiciosPorArea(areaKey)
+            val remote = consultarRed()
             _ultimoDiagnostico.value = remote.diagnostico
-            dao.replaceServiciosPorArea(areaKey, remote.data.map { it.toEntity() }, clock())
+            guardarCache(remote.data, clock())
             ResultadoSiac.Exito(remote.data, desdeCache = false, diagnostico = remote.diagnostico)
         } catch (e: Exception) {
-            val diag = extractDiagnostico("ConsultaCatalogosSIAC(catalogoServiciosxArea:$areaKey)", e)
+            val diag = extractDiagnostico(operacion, e)
             _ultimoDiagnostico.value = diag
             if (cached.isNotEmpty()) {
+                logWarn("usando respaldo: caché de Room vencida (${diag.detalle})")
                 ResultadoSiac.Exito(cached, desdeCache = true, diagnostico = diag)
             } else {
-                ResultadoSiac.Error(diag.detalle, diagnostico = diag, causa = e)
+                val respaldo = leerRespaldo()
+                if (respaldo.isNotEmpty()) {
+                    logWarn("usando respaldo: assets/siac_respaldo (${diag.detalle})")
+                    ResultadoSiac.Exito(respaldo, desdeCache = true, diagnostico = diag)
+                } else {
+                    ResultadoSiac.Error(diag.detalle, diagnostico = diag, causa = e)
+                }
             }
         }
     }
 
-    override suspend fun obtenerColonias(forzarRecarga: Boolean): ResultadoSiac<List<ColoniaSiac>> {
-        val cached = dao.getColonias().map { it.toDomain() }
-        val lastUpdated = dao.getCatalogoTimestamp("colonias")
-        if (!forzarRecarga && cached.isNotEmpty() && isCacheValid(lastUpdated)) {
-            return ResultadoSiac.Exito(cached, desdeCache = true, diagnostico = _ultimoDiagnostico.value)
-        }
-
-        return try {
-            val remote = soapClient.fetchColonias()
-            _ultimoDiagnostico.value = remote.diagnostico
-            dao.replaceColonias(remote.data.map { it.toEntity() }, clock())
-            ResultadoSiac.Exito(remote.data, desdeCache = false, diagnostico = remote.diagnostico)
-        } catch (e: Exception) {
-            val diag = extractDiagnostico("ConsultaCatalogosSIAC(catalogoColonias)", e)
-            _ultimoDiagnostico.value = diag
-            if (cached.isNotEmpty()) {
-                ResultadoSiac.Exito(cached, desdeCache = true, diagnostico = diag)
-            } else {
-                ResultadoSiac.Error(diag.detalle, diagnostico = diag, causa = e)
-            }
+    private fun logWarn(mensaje: String) {
+        try {
+            Log.w("SIAC", mensaje)
+        } catch (_: RuntimeException) {
+            // Ignorado en pruebas unitarias JVM sin android.util.Log mockeado.
         }
     }
 
@@ -217,9 +235,40 @@ class SiacRepositoryImpl(
         }
     }
 
+    override suspend fun guardarReporteSinEnvio(request: ReporteSiacRequest): ResultadoSiac<Long> {
+        val now = clock()
+        return try {
+            val diag = DiagnosticoSiac(
+                operacion = "GuardarReporteSinEnvio",
+                httpCode = null,
+                exitoso = true,
+                detalle = EstadoReporteSiac.PENDIENTE_ENRUTAR.etiqueta,
+                timestampMillis = now
+            )
+            val entity = request.toEntity(
+                folio = null,
+                estado = EstadoReporteSiac.PENDIENTE_ENRUTAR,
+                estatusTexto = EstadoReporteSiac.PENDIENTE_ENRUTAR.etiqueta,
+                pendienteEnvio = false,
+                diagnostico = diag,
+                nowMillis = now
+            )
+            val idLocal = dao.insertReporte(entity)
+            ResultadoSiac.Exito(idLocal, desdeCache = false, diagnostico = diag)
+        } catch (e: Exception) {
+            ResultadoSiac.Error(
+                mensaje = e.message ?: "No se pudo guardar el reporte en el dispositivo.",
+                causa = e
+            )
+        }
+    }
+
     override suspend fun enviarReportePendiente(idLocal: Long): ResultadoSiac<ResultadoRegistroReporte> {
         val local = dao.getReporteById(idLocal)
             ?: return ResultadoSiac.Error("No se encontró el reporte local #$idLocal.")
+        if (local.estadoCodigo == EstadoReporteSiac.PENDIENTE_ENRUTAR.codigo) {
+            return ResultadoSiac.Error("Este reporte quedó pendiente de enrutar y no se envía al SIAC.")
+        }
         if (!local.pendienteEnvio && !local.folio.isNullOrBlank()) {
             val diag = DiagnosticoSiac(
                 operacion = "RegistraReporteSIAC",
@@ -467,8 +516,10 @@ class SiacRepositoryImpl(
 
         fun getInstance(context: Context): SiacRepository {
             return INSTANCE ?: synchronized(this) {
+                val appContext = context.applicationContext
                 INSTANCE ?: SiacRepositoryImpl(
-                    dao = AppReporteDatabase.getInstance(context).siacDao()
+                    dao = AppReporteDatabase.getInstance(appContext).siacDao(),
+                    catalogoRespaldo = CatalogoRespaldo(appContext)
                 ).also { INSTANCE = it }
             }
         }
