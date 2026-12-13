@@ -3,28 +3,6 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-/**
- * Lee la clave real desde el archivo local api_key.xml (que no se versiona).
- * En el repositorio se conserva el marcador TU_API_KEY_AQUI.
- *
- * Se inyecta como resValue en lugar de generar otro archivo de recursos para
- * evitar el error "Duplicate resources" contra strings.xml.
- */
-fun leerApiKeyLocal(): String {
-    val archivo = file("src/main/res/values/api_key.xml")
-    if (!archivo.exists()) return "TU_API_KEY_AQUI"
-
-    val coincidencia = Regex(
-        """<string\b[^>]*\bname\s*=\s*"api_key"[^>]*>([^<]*)</string>""",
-        RegexOption.IGNORE_CASE
-    ).find(archivo.readText())
-
-    val clave = coincidencia?.groupValues?.get(1)?.trim().orEmpty()
-    return clave.ifEmpty { "TU_API_KEY_AQUI" }
-}
-
-val apiKeyLocal = leerApiKeyLocal()
-
 android {
     namespace = "com.example.appreporte"
     compileSdk {
@@ -39,16 +17,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        // Valor por defecto versionado: el mapa queda deshabilitado sin clave local.
-        resValue("string", "api_key", "TU_API_KEY_AQUI")
     }
 
     buildTypes {
-        debug {
-            // En debug se usa la clave real si existe api_key.xml local (ignorado por git).
-            resValue("string", "api_key", apiKeyLocal)
-        }
         release {
             optimization {
                 enable = true
@@ -59,10 +30,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
-    }
-
-    buildFeatures {
-        resValues = true
     }
 }
 

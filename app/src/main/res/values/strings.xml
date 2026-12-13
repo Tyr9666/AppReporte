@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">Reporte Ciudadano</string>
-    <!-- La API key de Google Maps se inyecta desde Gradle (resValue).
-         El valor real vive en app/src/main/res/values/api_key.xml, ignorado por git. -->
+    <string name="api_key" translatable="false">AIzaSyDtEJKY7LGL957ngm6mzZ996lEu9doNqm8</string>
 
     <!-- Identidad institucional -->
     <string name="brand_title">Celaya es la esperanza</string>
