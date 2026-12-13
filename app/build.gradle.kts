@@ -1,87 +1,29 @@
-import org.gradle.api.DefaultTask
-import org.gradle.api.file.ConfigurableFileCollection
-import org.gradle.api.file.DirectoryProperty
-import org.gradle.api.tasks.InputFiles
-import org.gradle.api.tasks.Optional
-import org.gradle.api.tasks.OutputDirectory
-import org.gradle.api.tasks.PathSensitive
-import org.gradle.api.tasks.PathSensitivity
-import org.gradle.api.tasks.TaskAction
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
 }
 
 /**
- * Lee la clave real desde el archivo local api_key.xml (que no se versiona) y
- * genera un recurso api_key solo para la variante debug. En el repositorio,
- * strings.xml conserva el marcador TU_API_KEY_AQUI.
+ * Lee la clave real desde el archivo local api_key.xml (que no se versiona).
+ * En el repositorio se conserva el marcador TU_API_KEY_AQUI.
+ *
+ * Se inyecta como resValue en lugar de generar otro archivo de recursos para
+ * evitar el error "Duplicate resources" contra strings.xml.
  */
-abstract class GenerateLocalApiKeyTask : DefaultTask() {
+fun leerApiKeyLocal(): String {
+    val archivo = file("src/main/res/values/api_key.xml")
+    if (!archivo.exists()) return "TU_API_KEY_AQUI"
 
-    @get:InputFiles
-    @get:Optional
-    @get:PathSensitive(PathSensitivity.NONE)
-    abstract val apiKeyFiles: ConfigurableFileCollection
+    val coincidencia = Regex(
+        """<string\b[^>]*\bname\s*=\s*"api_key"[^>]*>([^<]*)</string>""",
+        RegexOption.IGNORE_CASE
+    ).find(archivo.readText())
 
-    @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
-
-    @TaskAction
-    fun generate() {
-        val outFile = outputDir.get().asFile.resolve("values/api_key.xml")
-        val input = apiKeyFiles.files.firstOrNull { it.exists() }
-        if (input == null) {
-            if (outFile.exists()) outFile.delete()
-            logger.lifecycle("No existe api_key.xml local; se usará el marcador de strings.xml.")
-            return
-        }
-
-        val xml = input.readText()
-        val match = Regex(
-            """<string\b[^>]*\bname\s*=\s*"([^"]+)"[^>]*>([^<]*)</string>""",
-            RegexOption.IGNORE_CASE
-        ).find(xml)
-        val key = match
-            ?.let { m -> m.groupValues[2].trim().ifEmpty { m.groupValues[1].trim() } }
-            ?.takeIf { it.isNotEmpty() && it != "TU_API_KEY_AQUI" }
-
-        if (key == null) {
-            if (outFile.exists()) outFile.delete()
-            logger.lifecycle("api_key.xml no contiene una clave utilizable; se usará el marcador de strings.xml.")
-            return
-        }
-
-        outFile.parentFile.mkdirs()
-        outFile.writeText(
-            """
-            <?xml version="1.0" encoding="utf-8"?>
-            <resources>
-                <string name="api_key" translatable="false">$key</string>
-            </resources>
-            """.trimIndent()
-        )
-        logger.lifecycle("Recurso api_key generado para debug desde api_key.xml local.")
-    }
+    val clave = coincidencia?.groupValues?.get(1)?.trim().orEmpty()
+    return clave.ifEmpty { "TU_API_KEY_AQUI" }
 }
 
-val localApiKeyTree = fileTree(layout.projectDirectory.dir("src/main/res/values")) {
-    include("api_key.xml")
-}
-val generatedLocalApiKeyDir = layout.buildDirectory.dir("generated/res/localApiKey/debug")
-
-val generateLocalApiKey = tasks.register<GenerateLocalApiKeyTask>("generateLocalApiKey") {
-    description = "Genera el recurso api_key de debug a partir del api_key.xml local."
-    apiKeyFiles.from(localApiKeyTree)
-    outputDir.set(generatedLocalApiKeyDir)
-}
-
-androidComponents {
-    onVariants(selector().withBuildType("debug")) { variant ->
-        variant.sources.res?.addGeneratedSourceDirectory(generateLocalApiKey) { it.outputDir }
-    }
-}
+val apiKeyLocal = leerApiKeyLocal()
 
 android {
     namespace = "com.example.appreporte"
@@ -97,9 +39,16 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Valor por defecto versionado: el mapa queda deshabilitado sin clave local.
+        resValue("string", "api_key", "TU_API_KEY_AQUI")
     }
 
     buildTypes {
+        debug {
+            // En debug se usa la clave real si existe api_key.xml local (ignorado por git).
+            resValue("string", "api_key", apiKeyLocal)
+        }
         release {
             optimization {
                 enable = true
@@ -110,6 +59,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        resValues = true
     }
 }
 

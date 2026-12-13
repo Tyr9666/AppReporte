@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Reporte Ciudadano</string>
-    <!-- Marcador compatible con GenerateLocalApiKeyTask (lee api_key.xml local si existe) -->
-    <string name="api_key" translatable="false">TU_API_KEY_AQUI</string>
+    <!-- La API key de Google Maps se inyecta desde Gradle (resValue).
+         El valor real vive en app/src/main/res/values/api_key.xml, ignorado por git. -->
 
     <!-- Identidad institucional -->
     <string name="brand_title">Celaya es la esperanza</string>
