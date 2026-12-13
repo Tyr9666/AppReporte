@@ -367,10 +367,6 @@ class UbicacionReporteActivity : BaseReporteActivity() {
                 snack("Ingresa el número (puedes usar S/N).")
                 return@launch
             }
-            if (entre1.isBlank() || entre2.isBlank()) {
-                snack("Ingresa las dos entre calles.")
-                return@launch
-            }
 
             borrador.colonia = colonia
             borrador.calle = calle
