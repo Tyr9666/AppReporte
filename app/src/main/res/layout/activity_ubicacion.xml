@@ -136,7 +136,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:hint="Entre calle 1">
+                    android:hint="Entre calle 1 (opcional)">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtEntre1"
@@ -154,7 +154,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:hint="Entre calle 2">
+                    android:hint="Entre calle 2 (opcional)">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtEntre2"
@@ -179,7 +179,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="8dp"
-                android:text="Colonia, calle, número y entre calles son obligatorios para registrar el reporte en SIAC."
+                android:text="Colonia, calle y número son obligatorios; las entre calles son opcionales."
                 android:textColor="@color/texto_secundario"
                 android:textSize="12sp" />
         </LinearLayout>
